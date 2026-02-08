@@ -21,6 +21,7 @@
     },
     "devDependencies": {
         "@types/vscode": "1.109.0",
+        "prettier": "3.8.1",
         "typescript": "5.9.3"
     }
 }
