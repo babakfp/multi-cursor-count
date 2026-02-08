@@ -22,8 +22,8 @@ function updateDecorations(editor: vscode.TextEditor | undefined): void {
             return {
                 range: new vscode.Range(position, position),
                 renderOptions: {
-                    after: {
-                        contentText: `(${index + 1}/${total})`,
+                    before: {
+                        contentText: `${index + 1}/${total}`,
                     },
                 },
             }
@@ -35,9 +35,13 @@ function updateDecorations(editor: vscode.TextEditor | undefined): void {
 
 export function activate(context: vscode.ExtensionContext): void {
     decorationType = vscode.window.createTextEditorDecorationType({
-        after: {
-            color: new vscode.ThemeColor("editorLineNumber.foreground"),
-            margin: "0 0 0 0.2em",
+        before: {
+            color: new vscode.ThemeColor("editorHoverWidget.foreground"),
+            backgroundColor: new vscode.ThemeColor(
+                "editorHoverWidget.background",
+            ),
+            textDecoration:
+                "none; position: absolute; transform: translateX(2px); font-size: 0.375em; line-height: 1; padding: 2px; border-radius: 4px; border: 1px solid var(--vscode-editorHoverWidget-border);",
         },
         rangeBehavior: vscode.DecorationRangeBehavior.ClosedClosed,
     })

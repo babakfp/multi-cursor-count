@@ -24,3 +24,11 @@ Rules:
 - TypeScript only, no JavaScript
 
 If any required detail is missing, ask before implementing.
+
+---
+
+make them float on top of the cursor like a tooltip (visible all the time) instead of being inline text that makes it hard to read and it's distracting.
+
+---
+
+make them super small. also, they show over the text and text goes under it and becomes unvisible. make it float eactly above the top of the cursor.
