@@ -20,7 +20,7 @@
         "watch": "tsc -watch -p ./"
     },
     "devDependencies": {
-        "@types/vscode": "^1.85.0",
-        "typescript": "^5.4.5"
+        "@types/vscode": "1.109.0",
+        "typescript": "5.9.3"
     }
 }
