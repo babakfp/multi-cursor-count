@@ -1,28 +1,28 @@
 {
-  "name": "cursor-order",
-  "displayName": "Cursor Order",
-  "description": "Shows cursor order and total count next to each cursor.",
-  "version": "0.0.1",
-  "publisher": "local",
-  "engines": {
-    "vscode": "^1.85.0"
-  },
-  "categories": [
-    "Other"
-  ],
-  "activationEvents": [
-    "onStartupFinished"
-  ],
-  "main": "./dist/extension.js",
-  "contributes": {},
-  "scripts": {
-    "dev": "tsc -watch -p ./",
-    "build": "tsc -p ./",
-    "fmt": "prettier -w ."
-  },
-  "devDependencies": {
-    "@types/vscode": "1.109.0",
-    "prettier": "3.8.1",
-    "typescript": "5.9.3"
-  }
+    "name": "cursor-order",
+    "displayName": "Cursor Order",
+    "description": "Shows cursor order and total count next to each cursor.",
+    "version": "0.0.1",
+    "publisher": "local",
+    "engines": {
+        "vscode": "^1.85.0"
+    },
+    "categories": [
+        "Other"
+    ],
+    "activationEvents": [
+        "onStartupFinished"
+    ],
+    "main": "./dist/extension.js",
+    "contributes": {},
+    "scripts": {
+        "dev": "tsc -watch -p ./",
+        "build": "tsc -p ./",
+        "fmt": "prettier -w ."
+    },
+    "devDependencies": {
+        "@types/vscode": "1.109.0",
+        "prettier": "3.8.1",
+        "typescript": "5.9.3"
+    }
 }
