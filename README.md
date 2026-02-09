@@ -1,3 +1,5 @@
-# Cursor Order
+# Caret Count
 
-Made this with GPT-Codex, and realized I don't even need it.
+Shows caret order and total count next to each caret.
+
+![Caret Count screenshot](./.github/assets/caret-count.png)
