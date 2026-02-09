@@ -1,17 +1,24 @@
 import * as vscode from "vscode"
 
+const DEFAULT_LABEL_FORMAT = "{index}/{total}"
+
 let decorationType: vscode.TextEditorDecorationType | undefined
-let labelFormat = "{index}/{total}"
+let currentLabelFormat = DEFAULT_LABEL_FORMAT
 
 function getLabelFormat(): string {
     const config = vscode.workspace.getConfiguration("cursorOrder")
-    const format = config.get<string>("labelFormat")
+    const customFormat = config
+        .get<string>("labelFormat")
+        ?.replace(/\r?\n/g, "")
+        .trim()
 
-    return format && format.trim().length > 0 ? format : "{index}/{total}"
+    return customFormat || DEFAULT_LABEL_FORMAT
 }
 
 function formatLabel(index: number, total: number, format: string): string {
-    return format.replace(/{index}/g, String(index)).replace(/{total}/g, String(total))
+    return format
+        .replace(/{index}/g, String(index))
+        .replace(/{total}/g, String(total))
 }
 
 function updateDecorations(editor: vscode.TextEditor | undefined): void {
@@ -35,7 +42,11 @@ function updateDecorations(editor: vscode.TextEditor | undefined): void {
                 range: new vscode.Range(position, position),
                 renderOptions: {
                     before: {
-                        contentText: formatLabel(index + 1, total, labelFormat),
+                        contentText: formatLabel(
+                            index + 1,
+                            total,
+                            currentLabelFormat,
+                        ),
                     },
                 },
             }
@@ -46,7 +57,7 @@ function updateDecorations(editor: vscode.TextEditor | undefined): void {
 }
 
 export function activate(context: vscode.ExtensionContext): void {
-    labelFormat = getLabelFormat()
+    currentLabelFormat = getLabelFormat()
     decorationType = vscode.window.createTextEditorDecorationType({
         before: {
             color: new vscode.ThemeColor("editorHoverWidget.foreground"),
@@ -74,7 +85,7 @@ export function activate(context: vscode.ExtensionContext): void {
     const configurationDisposable = vscode.workspace.onDidChangeConfiguration(
         (event) => {
             if (event.affectsConfiguration("cursorOrder.labelFormat")) {
-                labelFormat = getLabelFormat()
+                currentLabelFormat = getLabelFormat()
                 updateDecorations(vscode.window.activeTextEditor)
             }
         },
