@@ -3,7 +3,14 @@
     "displayName": "Multi Cursor Count",
     "description": "Shows multi cursor order and total count next to each cursor.",
     "version": "0.0.1",
-    "publisher": "local",
+    "license": "MIT",
+    "publisher": "babakfp",
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/babakfp/multi-cursor-count"
+    },
+    "homepage": "https://github.com/babakfp/multi-cursor-count",
+    "bugs": "https://github.com/babakfp/multi-cursor-count/issues",
     "engines": {
         "vscode": "^1.85.0"
     },
@@ -22,10 +29,16 @@
                     "type": "string",
                     "default": "{index}/{total}",
                     "description": "Format for cursor labels. Use {index} and/or {total} (e.g. {index}/{total}, {index}, {total}). New lines are not allowed."
+                },
+                "multiCursorCount.labelCss": {
+                    "type": "string",
+                    "default": "",
+                    "description": "Additional CSS appended to the label style (textDecoration). Use CSS declarations like \"font-size: 0.5em; border: none;\". New lines are not allowed. Use `!important` to override the default style."
                 }
             }
         }
     },
+    "icon": "./icon.png",
     "scripts": {
         "dev": "tsc -watch -p ./",
         "build": "tsc -p ./",

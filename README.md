@@ -1,5 +1,5 @@
-# Caret Count
+# Multi Cursor Count
 
-Shows caret order and total count next to each caret.
+I made this with AI (GPT-Codex). Shows multi cursor order and total count next to each cursor.
 
-![Caret Count screenshot](./.github/assets/caret-count.png)
+![Preview screenshot](./.github/assets/preview.png)
