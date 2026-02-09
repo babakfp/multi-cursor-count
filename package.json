@@ -21,7 +21,7 @@
                 "cursorOrder.labelFormat": {
                     "type": "string",
                     "default": "{index}/{total}",
-                    "description": "Label format for cursor order. Use {index} and {total} placeholders."
+                    "description": "Format for cursor labels. Use {index} and/or {total} (e.g. {index}/{total}, {index}, {total}). New lines are not allowed."
                 }
             }
         }
