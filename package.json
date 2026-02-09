@@ -1,7 +1,7 @@
 {
-    "name": "cursor-order",
-    "displayName": "Cursor Order",
-    "description": "Shows cursor order and total count next to each cursor.",
+    "name": "multi-cursor-count",
+    "displayName": "Multi Cursor Count",
+    "description": "Shows multi cursor order and total count next to each cursor.",
     "version": "0.0.1",
     "publisher": "local",
     "engines": {
@@ -16,9 +16,9 @@
     "main": "./dist/extension.js",
     "contributes": {
         "configuration": {
-            "title": "Cursor Order",
+            "title": "Multi Cursor Count",
             "properties": {
-                "cursorOrder.labelFormat": {
+                "multiCursorCount.labelFormat": {
                     "type": "string",
                     "default": "{index}/{total}",
                     "description": "Format for cursor labels. Use {index} and/or {total} (e.g. {index}/{total}, {index}, {total}). New lines are not allowed."

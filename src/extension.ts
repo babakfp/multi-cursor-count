@@ -6,7 +6,7 @@ let decorationType: vscode.TextEditorDecorationType | undefined
 let currentLabelFormat = DEFAULT_LABEL_FORMAT
 
 const getLabelFormat = (): string => {
-    const config = vscode.workspace.getConfiguration("cursorOrder")
+    const config = vscode.workspace.getConfiguration("multiCursorCount")
     const customFormat = config
         .get<string>("labelFormat")
         ?.replace(/\r?\n/g, "")
@@ -84,7 +84,7 @@ export const activate = (context: vscode.ExtensionContext): void => {
 
     const configurationDisposable = vscode.workspace.onDidChangeConfiguration(
         (event) => {
-            if (!event.affectsConfiguration("cursorOrder.labelFormat")) {
+            if (!event.affectsConfiguration("multiCursorCount.labelFormat")) {
                 return
             }
 
