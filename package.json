@@ -14,7 +14,18 @@
         "onStartupFinished"
     ],
     "main": "./dist/extension.js",
-    "contributes": {},
+    "contributes": {
+        "configuration": {
+            "title": "Cursor Order",
+            "properties": {
+                "cursorOrder.labelFormat": {
+                    "type": "string",
+                    "default": "{index}/{total}",
+                    "description": "Label format for cursor order. Use {index} and {total} placeholders."
+                }
+            }
+        }
+    },
     "scripts": {
         "dev": "tsc -watch -p ./",
         "build": "tsc -p ./",

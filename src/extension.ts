@@ -1,6 +1,18 @@
 import * as vscode from "vscode"
 
 let decorationType: vscode.TextEditorDecorationType | undefined
+let labelFormat = "{index}/{total}"
+
+function getLabelFormat(): string {
+    const config = vscode.workspace.getConfiguration("cursorOrder")
+    const format = config.get<string>("labelFormat")
+
+    return format && format.trim().length > 0 ? format : "{index}/{total}"
+}
+
+function formatLabel(index: number, total: number, format: string): string {
+    return format.replace(/{index}/g, String(index)).replace(/{total}/g, String(total))
+}
 
 function updateDecorations(editor: vscode.TextEditor | undefined): void {
     if (!editor || !decorationType) {
@@ -23,7 +35,7 @@ function updateDecorations(editor: vscode.TextEditor | undefined): void {
                 range: new vscode.Range(position, position),
                 renderOptions: {
                     before: {
-                        contentText: `${index + 1}/${total}`,
+                        contentText: formatLabel(index + 1, total, labelFormat),
                     },
                 },
             }
@@ -34,6 +46,7 @@ function updateDecorations(editor: vscode.TextEditor | undefined): void {
 }
 
 export function activate(context: vscode.ExtensionContext): void {
+    labelFormat = getLabelFormat()
     decorationType = vscode.window.createTextEditorDecorationType({
         before: {
             color: new vscode.ThemeColor("editorHoverWidget.foreground"),
@@ -58,9 +71,19 @@ export function activate(context: vscode.ExtensionContext): void {
         },
     )
 
+    const configurationDisposable = vscode.workspace.onDidChangeConfiguration(
+        (event) => {
+            if (event.affectsConfiguration("cursorOrder.labelFormat")) {
+                labelFormat = getLabelFormat()
+                updateDecorations(vscode.window.activeTextEditor)
+            }
+        },
+    )
+
     context.subscriptions.push(
         selectionDisposable,
         editorDisposable,
+        configurationDisposable,
         decorationType,
     )
 
