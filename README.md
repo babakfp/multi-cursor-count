@@ -8,7 +8,7 @@ I made this with AI (GPT-Codex). Shows multi cursor order and total count next t
 
 ### `multiCursorCount.labelFormat`
 
-Format for cursor labels. Use {index} and/or {total} (e.g. {index}/{total}, {index}, {total}). New lines are not allowed.
+Format for cursor labels. Use `{index}` and/or `{total}` (e.g. `{index}/{total}`, `{index}`, `{total}`). New lines are not allowed.
 
 ### `multiCursorCount.labelCss`
 
