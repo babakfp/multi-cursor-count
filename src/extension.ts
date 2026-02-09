@@ -5,7 +5,7 @@ const DEFAULT_LABEL_FORMAT = "{index}/{total}"
 let decorationType: vscode.TextEditorDecorationType | undefined
 let currentLabelFormat = DEFAULT_LABEL_FORMAT
 
-function getLabelFormat(): string {
+const getLabelFormat = (): string => {
     const config = vscode.workspace.getConfiguration("cursorOrder")
     const customFormat = config
         .get<string>("labelFormat")
@@ -15,13 +15,13 @@ function getLabelFormat(): string {
     return customFormat || DEFAULT_LABEL_FORMAT
 }
 
-function formatLabel(index: number, total: number, format: string): string {
+const formatLabel = (index: number, total: number, format: string): string => {
     return format
         .replace(/{index}/g, String(index))
         .replace(/{total}/g, String(total))
 }
 
-function updateDecorations(editor: vscode.TextEditor | undefined): void {
+const updateDecorations = (editor: vscode.TextEditor | undefined): void => {
     if (!editor || !decorationType) {
         return
     }
@@ -56,7 +56,7 @@ function updateDecorations(editor: vscode.TextEditor | undefined): void {
     editor.setDecorations(decorationType, decorations)
 }
 
-export function activate(context: vscode.ExtensionContext): void {
+export const activate = (context: vscode.ExtensionContext): void => {
     currentLabelFormat = getLabelFormat()
     decorationType = vscode.window.createTextEditorDecorationType({
         before: {
@@ -84,10 +84,12 @@ export function activate(context: vscode.ExtensionContext): void {
 
     const configurationDisposable = vscode.workspace.onDidChangeConfiguration(
         (event) => {
-            if (event.affectsConfiguration("cursorOrder.labelFormat")) {
-                currentLabelFormat = getLabelFormat()
-                updateDecorations(vscode.window.activeTextEditor)
+            if (!event.affectsConfiguration("cursorOrder.labelFormat")) {
+                return
             }
+
+            currentLabelFormat = getLabelFormat()
+            updateDecorations(vscode.window.activeTextEditor)
         },
     )
 
@@ -101,6 +103,6 @@ export function activate(context: vscode.ExtensionContext): void {
     updateDecorations(vscode.window.activeTextEditor)
 }
 
-export function deactivate(): void {
+export const deactivate = (): void => {
     // No-op.
 }
